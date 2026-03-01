@@ -1,0 +1,18 @@
+# Render.com Blueprint Configuration
+services:
+  - type: web
+    name: shopping-cart-ecommerce
+    env: java
+    buildCommand: ./mvnw clean package -DskipTests
+    startCommand: java -Dserver.port=$PORT -Dspring.profiles.active=prod -jar target/*.jar
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: DATABASE_URL
+        value: jdbc:postgresql://ep-flat-field-ai5zu3ey-pooler.c-4.us-east-1.aws.neon.tech/neondb?sslmode=require
+      - key: DATABASE_USERNAME
+        value: neondb_owner
+      - key: DATABASE_PASSWORD
+        value: npg_AOncW47hdVFX
+      - key: JAVA_TOOL_OPTIONS
+        value: -Xmx512m -Xms256m
